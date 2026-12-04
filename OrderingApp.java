@@ -1,4 +1,4 @@
- import java.util.Scanner;
+import java.util.Scanner;
 
 public class OrderingApp {
     static MenuItem[] items = new MenuItem[4];
@@ -11,27 +11,12 @@ public class OrderingApp {
         items[3] = new Drink("D02", "Water", 15, 30);
     }
 
-    static void viewMenu() {
-        //meal
-        System.out.println("\n--- VIEW MENU ---");
-        System.out.println("[1] Meals Only");
-        System.out.println("[2] Drinks Only");
-        System.out.println("[3] Show All");
-        int choice = readInt("Choose category: ");
-
-        System.out.println("\n");
-        for (MenuItem m : items) {
-            if (choice == 1 && m instanceof Meal) {
-                m.displayInfo();
-            } else if (choice == 2 && m instanceof Drink) {
-                m.displayInfo();
-            } else if (choice == 3) {
-                m.displayInfo();
-            }
-        }
-        
-        if (choice < 1 || choice > 3) {
-            System.out.println("Invalid choice.");
+    static int readInt(String prompt) {
+        System.out.print(prompt);
+        try {
+            return Integer.parseInt(sc.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
         }
     }
 
@@ -42,17 +27,27 @@ public class OrderingApp {
         return null;
     }
 
-    static int readInt(String prompt) {
-        System.out.print(prompt);
-        try {
-            return Integer.parseInt(sc.nextLine().trim());
-        } catch (NumberFormatException e) {
-            return -1;
+    static void viewMenu() {
+        System.out.println("\nVIEW MENU");
+        System.out.println("[1] Meals only  \n[2] Drinks only  \n[3] Show all");
+        int choice = readInt("Choose category: ");
+        if (choice < 1 || choice > 3) {
+            System.out.println("Invalid choice.");
+            return;
+        }
+
+        System.out.println();
+        for (MenuItem m : items) {
+            if (choice == 3
+                    || (choice == 1 && m instanceof Meal)
+                    || (choice == 2 && m instanceof Drink)) {
+                m.displayInfo();   // polymorphism: Meal or Drink version runs
+            }
         }
     }
 
     static void placeOrder() {
-        System.out.println("[1] Student (10% discount)  \n[2] Regular");
+        System.out.println("\n[1] Student (10% discount)  \n[2] Regular");
         int type = readInt("Customer type: ");
         if (type != 1 && type != 2) {
             System.out.println("Invalid choice.");
@@ -60,10 +55,7 @@ public class OrderingApp {
         }
         boolean isStudent = (type == 1);
 
-        double subtotal = 0, discount = 0;
-        
-        //  
-        double fixedDiscount = 0; 
+        double subtotal = 0, discount = 0, fixedDiscount = 0;
 
         while (true) {
             System.out.print("Enter item code (or DONE): ");
@@ -87,7 +79,7 @@ public class OrderingApp {
             subtotal += line;
 
             if (isStudent) {
-                Discountable d = item;          
+                Discountable d = item;   // interface-type reference
                 discount += d.applyDiscount(line);
             }
         }
@@ -97,26 +89,23 @@ public class OrderingApp {
             return;
         }
 
-         
-        if (subtotal >= 150) { 
-            fixedDiscount = 20.00; 
-            System.out.println("\n** Promo Applied: PHP 20.00 Fixed Discount **");
-        }
+        if (subtotal >= 150) {
+         fixedDiscount = (int) (subtotal / 150) * 20;
+         System.out.println("\nPromo Applied: PHP 20.00 off for every PHP 150.00 purchase.");
+}
 
-        System.out.println("\n----- RECEIPT -----");
+
+        System.out.println("\nRECEIPT");
         System.out.println("Customer: " + (isStudent ? "Student" : "Regular"));
         System.out.printf("Subtotal: PHP %.2f%n", subtotal);
-        
-        if (discount > 0) {
-            System.out.printf("Student Discount: -PHP %.2f%n", discount);
-        }
-        
-        if (fixedDiscount > 0) {
-            System.out.printf("Fixed Promo Discount: -PHP %.2f%n", fixedDiscount);
-        }
+        System.out.printf("Customer Discount: PHP %.2f%n", discount);
+        System.out.printf("Promo Discount: PHP %.2f%n", fixedDiscount);
+        System.out.printf("TOTAL: PHP %.2f%n", subtotal - discount - fixedDiscount);
 
-        double finalTotal = subtotal - discount - fixedDiscount;
-        System.out.printf("TOTAL:    PHP %.2f%n", finalTotal);
+        if (subtotal >= 150) {
+            fixedDiscount = 20.00;
+            System.out.println("\nPromo Applied: PHP 20.00 Discount every 150 pesos purchase");
+        }
     }
 
     public static void main(String[] args) {

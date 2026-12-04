@@ -11,12 +11,24 @@ public abstract class MenuItem implements Discountable {
         this.stock = stock;
     }
 
-    public String getCode()  { return code; }
-    public String getName()  { return name; }
-    public double getPrice() { return price; }
-    public int getStock()    { return stock; }
+    public String getCode()  {
+        return code;
+    }
+    public String getName()  {
+         return name;
+    }
+    public double getPrice() {
+         return price;
+    }
+    public int getStock()    {
+         return stock;
+    }
 
-    public void reduceStock(int qty) { stock -= qty; }
+    public void reduceStock(int qty) {
+        if (qty > 0 && qty <= stock) {
+            stock -= qty;
+        }
+    }
 
     public abstract double computePrice(int qty);
 
@@ -25,6 +37,6 @@ public abstract class MenuItem implements Discountable {
     }
 
     public void displayInfo() {
-        System.out.println(code + "  " + name + "  PHP " + price + "  Stock: " + stock);
+        System.out.printf("%-4s %-15s PHP %6.2f  Stock: %d%n", code, name, price, stock);
     }
 }
