@@ -101,13 +101,7 @@ public class OrderingApp {
         System.out.printf("Customer Discount: PHP %.2f%n", discount);
         System.out.printf("Promo Discount: PHP %.2f%n", fixedDiscount);
         System.out.printf("TOTAL: PHP %.2f%n", subtotal - discount - fixedDiscount);
-
-        if (subtotal >= 150) {
-            fixedDiscount = 20.00;
-            System.out.println("\nPromo Applied: PHP 20.00 Discount every 150 pesos purchase");
-        }
     }
-
     public static void main(String[] args) {
         loadMenu();
         int choice;
