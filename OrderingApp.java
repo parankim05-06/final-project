@@ -1,14 +1,19 @@
-import java.util.Scanner;
+ import java.util.Scanner;
 
 public class OrderingApp {
-    static MenuItem[] items = new MenuItem[4];
+    static MenuItem[] items = new MenuItem[8];
     static Scanner sc = new Scanner(System.in);
 
     static void loadMenu() {
         items[0] = new Meal("M01", "Chicken Adobo", 60, 10);
         items[1] = new Meal("M02", "Fried Rice", 40, 15);
-        items[2] = new Drink("D01", "Iced Tea", 25, 20);
-        items[3] = new Drink("D02", "Water", 15, 30);
+        items[2] = new Meal("M03", "Pancit Canton", 50, 10);
+        items[3] = new Meal("M04", "Burger Steak", 65, 12);
+        
+        items[4] = new Drink("M05", "Iced Tea", 25, 20);
+        items[5] = new Drink("M06", "Water", 15, 30);
+        items[6] = new Drink("M07", "Coke", 30, 25);
+        items[7] = new Drink("M08", "Mango Juice", 35, 20);
     }
 
     static int readInt(String prompt) {
@@ -41,7 +46,7 @@ public class OrderingApp {
             if (choice == 3
                     || (choice == 1 && m instanceof Meal)
                     || (choice == 2 && m instanceof Drink)) {
-                m.displayInfo();   // polymorphism: Meal or Drink version runs
+                m.displayInfo();
             }
         }
     }
@@ -79,7 +84,7 @@ public class OrderingApp {
             subtotal += line;
 
             if (isStudent) {
-                Discountable d = item;   // interface-type reference
+                Discountable d = item;
                 discount += d.applyDiscount(line);
             }
         }
@@ -90,10 +95,9 @@ public class OrderingApp {
         }
 
         if (subtotal >= 150) {
-         fixedDiscount = (int) (subtotal / 150) * 20;
-         System.out.println("\nPromo Applied: PHP 20.00 off for every PHP 150.00 purchase.");
-}
-
+            fixedDiscount = (int) (subtotal / 150) * 20;
+            System.out.println("\nPromo Applied: PHP 20.00 off for every PHP 150.00 purchase.");
+        }
 
         System.out.println("\nRECEIPT");
         System.out.println("Customer: " + (isStudent ? "Student" : "Regular"));
@@ -102,6 +106,7 @@ public class OrderingApp {
         System.out.printf("Promo Discount: PHP %.2f%n", fixedDiscount);
         System.out.printf("TOTAL: PHP %.2f%n", subtotal - discount - fixedDiscount);
     }
+
     public static void main(String[] args) {
         loadMenu();
         int choice;
