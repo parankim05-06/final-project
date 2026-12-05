@@ -5,15 +5,14 @@ public class OrderingApp {
     static Scanner sc = new Scanner(System.in);
 
     static void loadMenu() {
-        items[0] = new Meal("M01", "Chicken Adobo", 60, 10);
-        items[1] = new Meal("M02", "Fried Rice", 40, 15);
-        items[2] = new Meal("M03", "Pancit Canton", 50, 10);
-        items[3] = new Meal("M04", "Burger Steak", 65, 12);
-        
-        items[4] = new Drink("M05", "Iced Tea", 25, 20);
-        items[5] = new Drink("M06", "Water", 15, 30);
-        items[6] = new Drink("M07", "Coke", 30, 25);
-        items[7] = new Drink("M08", "Mango Juice", 35, 20);
+        items[0] = new Meal("M01", "Chicken Adobo with Iced Tea", 80, 50);
+        items[1] = new Meal("M02", "Fried Rice with Water", 60, 50);
+        items[2] = new Meal("M03", "Pancit Canton with Mango Juice", 70, 50);
+        items[3] = new Meal("M04", "Burger Steak with Coke", 80, 50);
+        items[4] = new Desserts("M05", "Mango Pudding", 50, 50);
+        items[5] = new Desserts("M06", "Tiramisu", 30, 50);
+        items[6] = new Desserts("M07", "Chocolate Cake", 25, 50);
+        items[7] = new Desserts("M08", "Creme Brulee", 45, 50);
     }
 
     static int readInt(String prompt) {
@@ -34,7 +33,7 @@ public class OrderingApp {
 
     static void viewMenu() {
         System.out.println("\nVIEW MENU");
-        System.out.println("[1] Meals only  \n[2] Drinks only  \n[3] Show all");
+        System.out.println("[1] Meals only  \n[2] Desserts only  \n[3] Show all");
         int choice = readInt("Choose category: ");
         if (choice < 1 || choice > 3) {
             System.out.println("Invalid choice.");
@@ -45,7 +44,7 @@ public class OrderingApp {
         for (MenuItem m : items) {
             if (choice == 3
                     || (choice == 1 && m instanceof Meal)
-                    || (choice == 2 && m instanceof Drink)) {
+                    || (choice == 2 && m instanceof Desserts)) {
                 m.displayInfo();
             }
         }

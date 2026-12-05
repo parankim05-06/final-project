@@ -1,5 +1,5 @@
-public class Drink extends MenuItem {
-    public Drink(String code, String name, double price, int stock) {
+public class Desserts extends MenuItem {
+    public Desserts(String code, String name, double price, int stock) {
         super(code, name, price, stock);
     }
 
@@ -10,7 +10,7 @@ public class Drink extends MenuItem {
 
     @Override
     public void displayInfo() {
-        System.out.print("Drink: ");
+        System.out.print("Dessert: ");
         super.displayInfo();
     }
 }
