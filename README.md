@@ -6,9 +6,7 @@ Final project for IT-OOPROG21.
 
 ## Members
 
-Members
-
-Muñoz, James
+Muñoz, James\
 Paran, Kimberly L
 
 ## Course, year and Section
@@ -64,50 +62,50 @@ In VS Code, open `OrderingApp.java` and press **Run**.
 
 ### Sample run
 
-[1] View menu
-[2] Place order
-[0] Exit
+[1] View menu\
+[2] Place order\
+[0] Exit\
 Choose: 1
 
-VIEW MENU
-[1] Meals only
-[2] Desserts only
-[3] Show all
+VIEW MENU\
+[1] Meals only\
+[2] Desserts only\
+[3] Show all\
 Choose: 3
 
-Meal: M01  Chicken Adobo with Iced Tea      PHP  80.00  Stock: 50
-Meal: M02  Fried Rice with Water            PHP  60.00  Stock: 50
-Meal: M03  Pancit Canton with Mango Juice   PHP  70.00  Stock: 50
-Meal: M04  Burger Steak with Coke           PHP  80.00  Stock: 50
-Dessert: D05  Mango Pudding                    PHP  50.00  Stock: 50
-Dessert: D06  Tiramisu                         PHP  30.00  Stock: 50
-Dessert: D07  Chocolate Cake                   PHP  25.00  Stock: 50
+Meal: M01  Chicken Adobo with Iced Tea      PHP  80.00  Stock: 50\
+Meal: M02  Fried Rice with Water            PHP  60.00  Stock: 50\
+Meal: M03  Pancit Canton with Mango Juice   PHP  70.00  Stock: 50\
+Meal: M04  Burger Steak with Coke           PHP  80.00  Stock: 50\
+Dessert: D05  Mango Pudding                    PHP  50.00  Stock: 50\
+Dessert: D06  Tiramisu                         PHP  30.00  Stock: 50\
+Dessert: D07  Chocolate Cake                   PHP  25.00  Stock: 50\
 Dessert: D08  Creme Brulee                     PHP  45.00  Stock: 50
 
-[1] View menu
-[2] Place order
-[0] Exit
+[1] View menu\
+[2] Place order\
+[0] Exit\
 Choose: 2
 
-[1] Student (10% discount)
-[2] Regular
-Customer type: 2
-Enter item code (or DONE): m03
-Quantity: 10
+[1] Student (10% discount)\
+[2] Regular\
+Customer type: 2\
+Enter item code (or DONE): m03\
+Quantity: 10\
 Enter item code (or DONE): done
 
 Promo Applied: PHP 20.00 off for every PHP 150.00 purchase.
 
-RECEIPT
-Customer: Regular
-Subtotal: PHP 700.00
-Customer Discount: PHP 0.00
-Promo Discount: PHP 80.00
+RECEIPT\
+Customer: Regular\
+Subtotal: PHP 700.00\
+Customer Discount: PHP 0.00\
+Promo Discount: PHP 80.00\
 TOTAL: PHP 620.00
 
-[1] View menu
-[2] Place order
-[0] Exit
+[1] View menu\
+[2] Place order\
+[0] Exit\
 Choose:
 
 Viewing the menu afterwards shows `M03` with `Stock: 40`.
