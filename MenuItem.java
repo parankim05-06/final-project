@@ -37,6 +37,6 @@ public abstract class MenuItem implements Discountable {
     }
 
     public void displayInfo() {
-        System.out.printf("%-4s %-15s PHP %6.2f  Stock: %d%n", code, name, price, stock);
+        System.out.printf("%-4s %-32s PHP %6.2f  Stock: %d%n", code, name, price, stock);
     }
 }

@@ -9,10 +9,10 @@ public class OrderingApp {
         items[1] = new Meal("M02", "Fried Rice with Water", 60, 50);
         items[2] = new Meal("M03", "Pancit Canton with Mango Juice", 70, 50);
         items[3] = new Meal("M04", "Burger Steak with Coke", 80, 50);
-        items[4] = new Desserts("M05", "Mango Pudding", 50, 50);
-        items[5] = new Desserts("M06", "Tiramisu", 30, 50);
-        items[6] = new Desserts("M07", "Chocolate Cake", 25, 50);
-        items[7] = new Desserts("M08", "Creme Brulee", 45, 50);
+        items[4] = new Desserts("D05", "Mango Pudding", 50, 50);
+        items[5] = new Desserts("D06", "Tiramisu", 30, 50);
+        items[6] = new Desserts("D07", "Chocolate Cake", 25, 50);
+        items[7] = new Desserts("D08", "Creme Brulee", 45, 50);
     }
 
     static int readInt(String prompt) {
