@@ -1,4 +1,8 @@
-package foodapp;
+
+package menu;
+
+import rules.Discountable;
+
 public abstract class MenuItem implements Discountable {
     private String code;
     private String name;

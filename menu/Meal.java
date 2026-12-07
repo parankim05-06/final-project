@@ -1,6 +1,7 @@
-package foodapp;
-public class Desserts extends MenuItem {
-    public Desserts(String code, String name, double price, int stock) {
+package menu;
+
+public class Meal extends MenuItem {
+    public Meal(String code, String name, double price, int stock) {
         super(code, name, price, stock);
     }
 
@@ -11,7 +12,7 @@ public class Desserts extends MenuItem {
 
     @Override
     public void displayInfo() {
-        System.out.print("Dessert: ");
+        System.out.print("Meal: ");
         super.displayInfo();
     }
 }
