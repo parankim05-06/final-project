@@ -24,6 +24,15 @@ public class OrderingApp {
         }
     }
 
+    static int readChoice(String prompt, int min, int max) {
+    int value = readInt(prompt);
+    while (value < min || value > max) {
+        System.out.println("Invalid choice.");
+        value = readInt(prompt);
+    }
+    return value;
+}
+
     static MenuItem findItem(String code) {
         for (MenuItem m : items) {
             if (m.getCode().equalsIgnoreCase(code)) return m;
@@ -34,11 +43,7 @@ public class OrderingApp {
     static void viewMenu() {
         System.out.println("\nVIEW MENU");
         System.out.println("[1] Meals only  \n[2] Desserts only  \n[3] Show all");
-        int choice = readInt("Choose category: ");
-        if (choice < 1 || choice > 3) {
-            System.out.println("Invalid choice.");
-            return;
-        }
+        int choice = readChoice("Choose category: ", 1, 3);
 
         System.out.println();
         for (MenuItem m : items) {
@@ -52,11 +57,7 @@ public class OrderingApp {
 
     static void placeOrder() {
         System.out.println("\n[1] Student (10% discount)  \n[2] Regular");
-        int type = readInt("Customer type: ");
-        if (type != 1 && type != 2) {
-            System.out.println("Invalid choice.");
-            return;
-        }
+        int type = readChoice("Customer type: ", 1, 2);
         boolean isStudent = (type == 1);
 
         double subtotal = 0, discount = 0, fixedDiscount = 0;
@@ -72,11 +73,16 @@ public class OrderingApp {
                 continue;
             }
 
-            int qty = readInt("Quantity: ");
-            if (qty <= 0 || qty > item.getStock()) {
-                System.out.println("Invalid quantity or not enough stock.");
-                continue;
-            }
+        if (item.getStock() == 0) {
+            System.out.println("Out of stock.");
+        continue;
+}
+
+        int qty = readInt("Quantity: ");
+        while (qty <= 0 || qty > item.getStock()) {
+            System.out.println("Not enough stock.");
+        qty = readInt("Quantity: ");
+        }
 
             item.reduceStock(qty);
             double line = item.computePrice(qty);
