@@ -1,3 +1,4 @@
+package foodapp;
 public abstract class MenuItem implements Discountable {
     private String code;
     private String name;

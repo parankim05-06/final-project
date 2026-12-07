@@ -1,4 +1,5 @@
- import java.util.Scanner;
+package foodapp;
+import java.util.Scanner;
 
 public class OrderingApp {
     static MenuItem[] items = new MenuItem[8];

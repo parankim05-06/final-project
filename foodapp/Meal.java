@@ -1,3 +1,4 @@
+package foodapp;
 public class Meal extends MenuItem {
     public Meal(String code, String name, double price, int stock) {
         super(code, name, price, stock);
