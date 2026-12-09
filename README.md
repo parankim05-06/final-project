@@ -24,6 +24,7 @@ Bachelor of Science in Information Technology, 2E
 - **Promo**: PHP 20.00 off for every PHP 150.00 of subtotal.
 - **Receipt** with customer type, subtotal, customer discount, promo discount and total.
 - **Input validation**: wrong menu numbers, letters instead of numbers, unknown item codes, and quantities above the remaining stock show a message instead of crashing.
+- **Cancel**: order cancellation, voids orders that the customer wish to cancel.
 
 Not included (not required): database, file saving, GUI, login.
 
@@ -58,7 +59,8 @@ In VS Code, open `OrderingApp.java` and press **Run**.
 1. At `Choose:` type `1` to view the menu, `2` to place an order, or `0` to exit.
 2. When placing an order, type `1` for Student or `2` for Regular.
 3. Type an item code, then a quantity. Repeat for more items.
-4. Type `DONE` to finish the order and see the receipt.
+4. Type `CANCEL` to void order and proceed to another order after.
+5. Type `DONE` to finish the order and see the receipt.
 
 ### Sample run
 
@@ -90,9 +92,14 @@ Choose: 2
 [1] Student (10% discount)\
 [2] Regular\
 Customer type: 2\
-Enter item code (or DONE): m03\
+Enter item code (or DONE/CANCEL): m01\
+Quantity: 20\
+Enter item code (or DONE): cancel\
+enter code you want to cancel: m01
+Cancelled: 20x Chicken Adobo with Iced Tea\
+Enter item code (or DONE/CANCEL): m03\
 Quantity: 10\
-Enter item code (or DONE): done
+Enter item code (or DONE/CANCEL): done\
 
 Promo Applied: PHP 20.00 off for every PHP 150.00 purchase.
 

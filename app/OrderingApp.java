@@ -66,45 +66,44 @@
             boolean isStudent = (type == 1);
 
             double subtotal = 0, discount = 0, fixedDiscount = 0;
-            
-            
+
             String[] orderedCodes = new String[50];
             int[] orderedQtys = new int[50];
             int orderCount = 0;
 
             while (true) {
-                 
+
                 System.out.print("Enter item code (or DONE/CANCEL): ");
                 String code = sc.nextLine().trim();
-                
+
                 if (code.equalsIgnoreCase("DONE")) break;
 
-                 
+
                 if (code.equalsIgnoreCase("CANCEL")) {
                     System.out.print("enter code you want to cancel: ");
                     String cancelCode = sc.nextLine().trim();
-                    
+
                     boolean found = false;
                     for (int i = 0; i < orderCount; i++) {
                         if (orderedCodes[i].equalsIgnoreCase(cancelCode)) {
                             MenuItem itemToCancel = findItem(cancelCode);
-                            
+
                             itemToCancel.reduceStock(-orderedQtys[i]); //  
-                            
+
                             double lineToCancel = itemToCancel.computePrice(orderedQtys[i]);
                             subtotal -= lineToCancel;  
-                            
+
                             if (isStudent) {
                                 discount -= itemToCancel.applyDiscount(lineToCancel);
                             }
-                            
-                            
+
+
                             for (int j = i; j < orderCount - 1; j++) {
                                 orderedCodes[j] = orderedCodes[j + 1];
                                 orderedQtys[j] = orderedQtys[j + 1];
                             }
                             orderCount--;
-                            
+
                             System.out.println("Cancelled: " + orderedQtys[i] + "x " + itemToCancel.getName());
                             found = true;
                             break;
@@ -115,7 +114,7 @@
                     }
                     continue;
                 }
-                 
+
 
                 MenuItem item = findItem(code);
                 if (item == null) {
@@ -137,8 +136,8 @@
                 item.reduceStock(qty);
                 double line = item.computePrice(qty);
                 subtotal += line;
-                
-                 
+
+
                 orderedCodes[orderCount] = code;
                 orderedQtys[orderCount] = qty;
                 orderCount++;
