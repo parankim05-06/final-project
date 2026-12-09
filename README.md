@@ -25,7 +25,7 @@ Bachelor of Science in Information Technology, 2E
 - **Receipt** with customer type, subtotal, customer discount, promo discount and total.
 - **Input validation**: wrong menu numbers, letters instead of numbers, unknown item codes, and quantities above the remaining stock show a message instead of crashing.
 
-Not included (not required): database, file saving, GUI, login, packages.
+Not included (not required): database, file saving, GUI, login.
 
 ## Menu items
 
@@ -109,17 +109,3 @@ TOTAL: PHP 620.00
 Choose:
 
 Viewing the menu afterwards shows `M03` with `Stock: 40`.
-
-## Project structure
-
-```
-final-project/
-├── Discountable.java    interface
-├── MenuItem.java        abstract parent class
-├── Meal.java            subclass of MenuItem
-├── Desserts.java        subclass of MenuItem
-├── OrderingApp.java     main class
-├── README.md
-└── docs/
-    ├── class-diagram
-```

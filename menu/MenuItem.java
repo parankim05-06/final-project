@@ -1,4 +1,5 @@
- package menu;
+
+package menu;
 
 import rules.Discountable;
 

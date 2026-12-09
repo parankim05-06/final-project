@@ -1,4 +1,4 @@
- package menu;
+package menu;
 
 public class Desserts extends MenuItem {
     public Desserts(String code, String name, double price, int stock) {
