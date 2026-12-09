@@ -1,5 +1,4 @@
- package logic;
-    package app;
+  package app;
 
     import java.util.Scanner;
     import menu.MenuItem;
