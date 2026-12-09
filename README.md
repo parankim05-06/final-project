@@ -95,11 +95,11 @@ Customer type: 2\
 Enter item code (or DONE/CANCEL): m01\
 Quantity: 20\
 Enter item code (or DONE): cancel\
-enter code you want to cancel: m01
+enter code you want to cancel: m01\
 Cancelled: 20x Chicken Adobo with Iced Tea\
 Enter item code (or DONE/CANCEL): m03\
 Quantity: 10\
-Enter item code (or DONE/CANCEL): done\
+Enter item code (or DONE/CANCEL): done
 
 Promo Applied: PHP 20.00 off for every PHP 150.00 purchase.
 
